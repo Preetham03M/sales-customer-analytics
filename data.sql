@@ -1,7 +1,3 @@
--- Sales & Customer Analytics database setup (MySQL 8)
--- Before running, enable local infile on the server and client if needed:
--- SET GLOBAL local_infile = 1;
-
 CREATE DATABASE IF NOT EXISTS sales_customer_analytics;
 USE sales_customer_analytics;
 
