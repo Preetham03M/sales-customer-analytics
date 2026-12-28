@@ -1,157 +1,146 @@
 # Sales & Customer Analytics System
 
-This project is a sales and customer analytics system built using MySQL, Python, and Power BI.
+Sales and customer analytics project built with MySQL, Python, Pandas, and Power BI.
 
-The idea behind the project was simple: take sales data stored in a database, clean and analyze it with Python, and then turn the results into an interactive Power BI dashboard.
-
-The project looks at overall sales performance, revenue and profit, category and city performance, sales channels, customer loyalty, and customer age groups.
+The workflow is simple: sales data is stored in MySQL, checked and analysed with Python, and presented in an interactive Power BI dashboard.
 
 ## What the project covers
 
-The project is built around a cleaned sales dataset containing 100,000 records.
+The dataset contains 100,000 sales records. The analysis covers:
 
-The analysis covers:
-
-- Total orders, units, revenue, profit, and profit margin
-- Revenue and profit across product categories
-- Monthly revenue and profit trends
-- Revenue across different sales channels
-- Revenue across cities
-- Customer loyalty performance
-- Revenue across different customer age groups
-
-The Python analysis is used to calculate and check the business metrics, while Power BI is used to present the results through an interactive dashboard.
+- Orders, units, revenue, profit, and profit margin
+- Monthly revenue trend
+- Revenue by category, city, and sales channel
+- Profit margin by category, city, and channel
+- Average order value for loyal and non-loyal customers
+- Revenue by customer age group, including unknown age
 
 ## Tools used
 
-- **MySQL** - used to store and work with the sales data
-- **Python** - used for data loading, cleaning, and analysis
-- **Pandas** - used for working with the data and calculating the analysis results
-- **SQLAlchemy** - used to connect Python to MySQL
-- **MySQL Connector/Python** - used for the MySQL connection
-- **python-dotenv** - used to keep database credentials in environment variables
-- **Power BI** - used to build the dashboards and interactive visualizations
+- **MySQL** for storing and preparing the sales data
+- **Python and Pandas** for checking and analysing the data
+- **SQLAlchemy and MySQL Connector/Python** for connecting Python to MySQL
+- **python-dotenv** for keeping database credentials outside the code
+- **Power BI** for the interactive dashboard
 
 ## Project structure
 
 ```text
-Sales & Customer Analytics System/
-│
+sales-customer-analytics/
 ├── PowerBI/
 │   └── Sales_Customer_Analytics.pbix
-│
+├── Raw/
+│   └── sales_customer_analytics_raw.csv
 ├── Screenshots/
-│   ├── sales-dashboard.png
-│   └── customer-analysis.png
-│
+│   ├── Screenshot-1.png
+│   ├── Screenshot-2.png
+│   └── Screenshot-3.png
 ├── analysis.py
+├── setup_database.sql
+├── requirements.txt
 ├── .env.example
 ├── .gitignore
-├── requirements.txt
 └── README.md
-
 ```
-
-## Python analysis
-
-The `analysis.py` script connects to the MySQL database and loads the `clean_sales_data` table.
-
-Before doing the analysis, it converts the invoice date into a date format, converts customer age into numeric values, and handles missing customer gender values.
-
-The script then calculates the main business KPIs and produces separate analyses for product categories, monthly performance, customer loyalty, and customer age groups.
-
-The analysis is printed in the terminal so the results can be checked before using them in Power BI.
 
 ## Business KPIs
 
-The project calculates five main business metrics:
-
 - **Orders:** 99,938
-- **Units:** 299,829
+- **Units sold:** 299,829
 - **Revenue:** 39,335,134.29
 - **Profit:** 7,873,686.87
-- **Profit Margin:** 20.02%
-
-These metrics give a quick view of the overall sales and profitability of the business.
+- **Profit margin:** 20.02%
 
 ## Power BI dashboard
 
-The Power BI report is split into two pages.
+### Page 1: Sales Overview
 
-### Page 1: Sales & Customer Analytics
-
-This page gives an overall view of the business. It includes five KPI cards and four charts covering revenue trends, sales channels, product categories, and city performance.
+Shows the main KPIs, monthly revenue trend, and revenue by channel, category, and city.
 
 ### Page 2: Customer Analysis
 
-This page focuses on customer behavior. It includes filters for city, category, and channel, along with analysis of customer loyalty and age groups.
+Shows average order value for loyal and non-loyal customers and revenue by age group. Category, city, and channel slicers allow the customer results to be filtered.
 
-The filters on this page can be used to explore how the customer metrics change for different parts of the business.
+### Page 3: Profit Analysis
+
+Compares profit margin by category, city, and channel, with a category table showing revenue, profit, and margin.
 
 ## Dashboard screenshots
 
-### Sales & Customer Analytics
+### Sales Overview
 
 ![Sales Dashboard](Screenshots/Screenshot-1.png)
 
 ### Customer Analysis
 
-![Customer Analysis](Screenshots/Screenshot-2.png)
+![Customers Analysis](Screenshots/Screenshot-2.png)
+
+### Profit Analysis
+
+![Profit Analysis](Screenshots/Screenshot-3.png)
 
 ## Key findings
 
-A few points stood out from the analysis:
+- The business generated **39.34M revenue** with a **20.02% profit margin**.
+- **Fruits** had the highest category revenue at about **4.99M**, while **Dairy** had the lowest at about **4.79M**.
+- **Grocery** had the highest profit margin at **20.14%**. **Beverages** had the lowest at **19.90%**.
+- **August** had the highest monthly revenue and **February** the lowest.
+- Revenue was almost evenly split across Omnichannel, Online, and Offline channels.
+- Channel profit margin was also stable: Omnichannel **20.04%**, Online **20.02%**, and Offline **19.99%**.
+- **Pune** had the highest city profit margin at **20.15%**; **Ahmedabad** had the lowest at **19.92%**.
+- Loyal customers had a slightly higher average order value than non-loyal customers: **396 vs 393**.
+- Among customers with known age, revenue was similar across the 25–54 and 55+ groups at about **5.0M–5.1M** each.
+- Age was missing for about **15.8M revenue**, so improving age data collection is important before making strong age-based decisions.
 
-- The business generated about **39.34M in revenue** with a **20.02% profit margin**.
-- **Fruits** had the highest revenue among the categories, while **Dairy** had the lowest.
-- **August** recorded the highest monthly revenue, while **February** recorded the lowest.
-- Revenue was fairly evenly distributed across the three sales channels.
-- Customers marked as loyal had a slightly higher average revenue per order than non-loyal customers.
-- The **55+** age group generated the highest revenue among the age groups with available age data.
+## Python analysis
+
+`analysis.py` connects to MySQL, loads the `clean_sales_data` table, checks missing values, and calculates:
+
+- Business KPIs
+- Category revenue, profit, and margin
+- Monthly revenue and profit
+- Loyalty orders, units, revenue, and average revenue per order
+- Age-group orders and revenue
 
 ## Setup
 
-### 1. Install the required Python packages
+### 1. Install Python packages
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 2. Set up the MySQL database
+### 2. Create the MySQL database
 
-Make sure MySQL is running and the sales_customer_analytics database contains the clean_sales_data table.
+Open `setup_database.sql` in MySQL Workbench. Update the CSV path if needed, then run the script. It creates the `sales_customer_analytics` database, imports the raw CSV, cleans the data types, and creates the `clean_sales_data` table.
 
 ### 3. Configure the database connection
 
-Create a .env file in the project folder and add your MySQL details:
+Create a `.env` file using `.env.example` as a reference:
 
-```bash
+```text
 DB_USER=root
 DB_PASSWORD=your_mysql_password
 DB_HOST=localhost
 DB_NAME=sales_customer_analytics
 ```
 
-Use .env.example as a reference.
-
 ### 4. Run the Python analysis
 
-```
+```bash
 python analysis.py
 ```
 
+### 5. Open the dashboard
+
+Open `PowerBI/Sales_Customer_Analytics.pbix` in Power BI Desktop.
+
 ## Security
 
-Database credentials are kept in the `.env` file and are not included in the GitHub repository.
+Database credentials are stored in a local `.env` file and are not included in this repository. `.env.example` contains placeholder values only.
 
-The repository contains `.env.example` with placeholder values so the required variables are clear without exposing any credentials.
+## Limitations
 
-## Project outcome
-
-This project brings together database management, Python-based analysis, and Power BI reporting in one workflow.
-
-The final report makes it easier to look at overall business performance and then explore customer behavior through interactive filters.
-
-The main workflow is:
-
-MySQL → Python → Power BI
+- The dataset appears synthetic, so category, city, channel, and margin differences are very small.
+- Customer age is missing for a large share of revenue.
+- Revenue and profit values are shown in the dataset's currency units; the source does not state a currency code.
