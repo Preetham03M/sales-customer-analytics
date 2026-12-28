@@ -92,11 +92,11 @@ The filters on this page can be used to explore how the customer metrics change 
 
 ### Sales & Customer Analytics
 
-![Sales Dashboard](Screenshots/Sales%20Dashboard.png)
+![Sales Dashboard](Screenshots/Screenshoot-1.png)
 
 ### Customer Analysis
 
-![Customer Analysis](Screenshots/Customers%20Analysis.png)
+![Customer Analysis](Screenshots/Screenshoot-2.png)
 
 ## Key findings
 
